@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NEON DASH — Endless Runner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       LOADING SCREEN
+  ═══════════════════════════════════════════ -->
+  <div id="loadingScreen">
+    <div class="loader-inner">
+      <div class="loader-logo">
+        <span class="logo-n">N</span><span class="logo-e">E</span><span class="logo-o">O</span><span class="logo-n2">N</span>
+        <span class="logo-space">&nbsp;</span>
+        <span class="logo-d">D</span><span class="logo-a">A</span><span class="logo-s">S</span><span class="logo-h">H</span>
+      </div>
+      <div class="loader-bar-wrap">
+        <div class="loader-bar" id="loaderBar"></div>
+      </div>
+      <div class="loader-text" id="loaderText">Initializing Systems...</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       MAIN GAME WRAPPER
+  ═══════════════════════════════════════════ -->
+  <div id="gameWrapper">
+
+    <!-- HUD: Score Panel -->
+    <div id="hud">
+      <div class="hud-block">
+        <span class="hud-label">SCORE</span>
+        <span class="hud-value" id="hudScore">0</span>
+      </div>
+      <div class="hud-block hud-center">
+        <span class="hud-label">COMBO</span>
+        <span class="hud-value" id="hudCombo">x1</span>
+      </div>
+      <div class="hud-block">
+        <span class="hud-label">COINS</span>
+        <span class="hud-value" id="hudCoins">0</span>
+      </div>
+      <div class="hud-block">
+        <span class="hud-label">BEST</span>
+        <span class="hud-value" id="hudBest">0</span>
+      </div>
+      <!-- Power-up indicators -->
+      <div id="powerupBar">
+        <div class="powerup-indicator" id="puShield" title="Shield">🛡️</div>
+        <div class="powerup-indicator" id="puSpeed" title="Speed Boost">⚡</div>
+        <div class="powerup-indicator" id="puMagnet" title="Coin Magnet">🧲</div>
+      </div>
+    </div>
+
+    <!-- Pause Button -->
+    <button id="pauseBtn" aria-label="Pause">⏸</button>
+
+    <!-- Canvas -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Floating score animations container -->
+    <div id="floatingScores"></div>
+
+    <!-- Achievement Toast -->
+    <div id="achievementToast">
+      <div class="toast-icon">🏆</div>
+      <div class="toast-body">
+        <div class="toast-title">Achievement Unlocked!</div>
+        <div class="toast-name" id="toastName"></div>
+      </div>
+    </div>
+
+    <!-- ═══════════ START MENU ═══════════ -->
+    <div id="startMenu" class="overlay">
+      <div class="menu-card">
+        <div class="menu-logo">
+          <span>NEON</span><span class="accent">DASH</span>
+        </div>
+        <p class="menu-sub">An Endless Neon Runner</p>
+        <div class="controls-hint">
+          <div class="hint-row"><kbd>SPACE</kbd> / <kbd>↑</kbd> Jump &nbsp;|&nbsp; Double Jump available!</div>
+          <div class="hint-row">📱 Tap screen on mobile</div>
+        </div>
+        <button class="btn-primary" id="startBtn">▶ START GAME</button>
+        <div class="menu-best">Best Score: <span id="menuBest">0</span></div>
+        <div id="achievementList" class="achievement-list"></div>
+      </div>
+    </div>
+
+    <!-- ═══════════ PAUSE MENU ═══════════ -->
+    <div id="pauseMenu" class="overlay hidden">
+      <div class="menu-card">
+        <div class="menu-logo">PAUSED</div>
+        <button class="btn-primary" id="resumeBtn">▶ RESUME</button>
+        <button class="btn-secondary" id="pauseRestartBtn">↺ RESTART</button>
+      </div>
+    </div>
+
+    <!-- ═══════════ GAME OVER ═══════════ -->
+    <div id="gameOverMenu" class="overlay hidden">
+      <div class="menu-card">
+        <div class="menu-logo go-title">GAME OVER</div>
+        <div class="go-stats">
+          <div class="go-stat"><span class="go-label">SCORE</span><span class="go-val" id="goScore">0</span></div>
+          <div class="go-stat"><span class="go-label">COINS</span><span class="go-val" id="goCoins">0</span></div>
+          <div class="go-stat"><span class="go-label">DISTANCE</span><span class="go-val" id="goDistance">0m</span></div>
+          <div class="go-stat"><span class="go-label">BEST</span><span class="go-val" id="goBest">0</span></div>
+        </div>
+        <div id="newHighScore" class="new-hs hidden">🎉 NEW HIGH SCORE!</div>
+        <button class="btn-primary" id="restartBtn">↺ PLAY AGAIN</button>
+        <button class="btn-secondary" id="goMenuBtn">⌂ MENU</button>
+      </div>
+    </div>
+
+  </div><!-- end #gameWrapper -->
+
+  <script src="script.js"></script>
+</body>
+</html>
